@@ -1607,32 +1607,35 @@ DATA.BOSSES = [
   { id: 'demon_lord',  round: 20, name: '마왕',      role: 'dps',  hp: 760, atk: 27, spd: 0.9,  skill: { name: '종말의 불꽃', type: 'aoe', power: 1.5 } },
 ];
 
-// 속성 시너지: 같은 속성 2명 / 4명. 팀 전체가 효과를 받는다
+// 시너지 필요 인원 (7칸 기준): 속성 3명 / 5명, 직업 2명 / 4명
+DATA.SYN_NEED = { fac: [3, 5], job: [2, 4] };
+// 속성 시너지: 같은 속성 3명 / 5명. 팀 전체가 효과를 받는다
 //   burn 화상(초당 공격력 비율, burnDur 초) · slow 적 공격 속도 감소(slowDur 초) · regen 초당 회복(최대 체력 비율)
 //   ward 시작 보호막(최대 체력 비율) · revive 처음 쓰러진 아군이 이 체력으로 한 번 부활
 DATA.SYNERGY = {
-  fire:   { name: '화상', burnDur: 3, desc: ['공격이 적을 불태워 3초 동안 초당 공격력의 25% 피해', '화상 피해가 초당 공격력의 60%로 증가'], burn: [0.25, 0.6] },
-  water:  { name: '빙결', slowDur: 2, desc: ['공격이 적을 얼려 2초 동안 공격 속도 -18%', '공격 속도 -35%로 강화'],                 slow: [0.18, 0.35] },
-  forest: { name: '재생', desc: ['아군 전체가 매초 최대 체력 2% 회복', '회복량이 매초 5%로 증가'],                            regen: [0.02, 0.05] },
-  light:  { name: '수호', desc: ['전투 시작 때 최대 체력 18% 보호막', '보호막 30% + 처음 쓰러진 아군이 체력 40%로 부활'],          ward: [0.18, 0.3], revive: [0, 0.4] },
+  fire:   { name: '화상', burnDur: 3, desc: ['공격이 적을 불태워 3초 동안 초당 공격력의 30% 피해', '화상 피해가 초당 공격력의 70%로 증가'], burn: [0.3, 0.7] },
+  water:  { name: '빙결', slowDur: 2, desc: ['공격이 적을 얼려 2초 동안 공격 속도 -20%', '공격 속도 -40%로 강화'],                 slow: [0.2, 0.4] },
+  forest: { name: '재생', desc: ['아군 전체가 매초 최대 체력 2.5% 회복', '회복량이 매초 6%로 증가'],                          regen: [0.025, 0.06] },
+  light:  { name: '수호', desc: ['전투 시작 때 최대 체력 20% 보호막', '보호막 32% + 처음 쓰러진 아군이 체력 45%로 부활'],          ward: [0.2, 0.32], revive: [0, 0.45] },
 };
-// 직업 시너지: 같은 직업 2명 / 3명. 그 직업 캐릭터만 효과를 받는다
+// 직업 시너지: 같은 직업 2명 / 4명. 그 직업 캐릭터만 효과를 받는다
 //   guard 받는 피해 감소 · atk 공격력 · crit 치명타 확률 · skill 스킬 피해 · back+dmg 뒷줄부터 공격, 피해 증가 · aid 회복·보호막·강화 효과 · spd 공격 속도
 DATA.JOBS = {
-  knight:   { name: '기사',   icon: '🛡️', color: '#6f86b8', desc: ['기사가 받는 피해 -15%', '기사가 받는 피해 -30%'],                       guard: [0.15, 0.3] },
-  warrior:  { name: '전사',   icon: '⚔️', color: '#c9623f', desc: ['전사 공격력 +20%', '전사 공격력 +45%'],                                 atk: [0.2, 0.45] },
-  archer:   { name: '궁수',   icon: '🏹', color: '#5b9b3a', desc: ['궁수 치명타 확률 +18%p', '궁수 치명타 확률 +40%p'],                     crit: [0.18, 0.4] },
-  mage:     { name: '마법사', icon: '🔮', color: '#8a5ad6', desc: ['마법사 스킬 피해 +45%', '마법사 스킬 피해 +110%'],                       skill: [0.45, 1.1] },
-  assassin: { name: '암살자', icon: '🗡️', color: '#4a4560', desc: ['암살자가 적 뒷줄부터 공격, 피해 +15%', '피해 +35%로 증가'],             back: [1, 1], dmg: [0.15, 0.35] },
-  priest:   { name: '사제',   icon: '✨', color: '#d79a1e', desc: ['사제의 회복·보호막·강화 효과 +45%', '사제의 회복·보호막·강화 효과 +110%'], aid: [0.45, 1.1] },
-  beast:    { name: '환수',   icon: '🐾', color: '#2f9c93', desc: ['환수 공격 속도 +15%', '환수 공격 속도 +35%'],                            spd: [0.15, 0.35] },
+  knight:   { name: '기사',   icon: '🛡️', color: '#6f86b8', desc: ['기사가 받는 피해 -15%', '기사가 받는 피해 -35%'],                       guard: [0.15, 0.35] },
+  warrior:  { name: '전사',   icon: '⚔️', color: '#c9623f', desc: ['전사 공격력 +20%', '전사 공격력 +50%'],                                 atk: [0.2, 0.5] },
+  archer:   { name: '궁수',   icon: '🏹', color: '#5b9b3a', desc: ['궁수 치명타 확률 +18%p', '궁수 치명타 확률 +45%p'],                     crit: [0.18, 0.45] },
+  mage:     { name: '마법사', icon: '🔮', color: '#8a5ad6', desc: ['마법사 스킬 피해 +45%', '마법사 스킬 피해 +120%'],                       skill: [0.45, 1.2] },
+  assassin: { name: '암살자', icon: '🗡️', color: '#4a4560', desc: ['암살자가 적 뒷줄부터 공격, 피해 +15%', '피해 +40%로 증가'],             back: [1, 1], dmg: [0.15, 0.4] },
+  priest:   { name: '사제',   icon: '✨', color: '#d79a1e', desc: ['사제의 회복·보호막·강화 효과 +45%', '사제의 회복·보호막·강화 효과 +120%'], aid: [0.45, 1.2] },
+  beast:    { name: '환수',   icon: '🐾', color: '#2f9c93', desc: ['환수 공격 속도 +15%', '환수 공격 속도 +40%'],                            spd: [0.15, 0.4] },
 };
 // 특별 시너지: 조건을 만족하면 팀 전체에 적용
 DATA.SPECIALS = [
   { id: 'rainbow', name: '사계의 조화', icon: '🌈', desc: '불·물·숲·빛이 모두 있으면 아군 전체 공격력·체력 +12%', need: '네 속성 모두', all: 0.12 },
-  { id: 'guild',   name: '모험가 길드', icon: '🏰', desc: '다섯 명의 직업이 모두 다르면 스킬 게이지 40으로 시작', need: '서로 다른 직업 5명', mana: 40 },
+  { id: 'guild',   name: '모험가 길드', icon: '🏰', desc: '서로 다른 직업이 6가지 이상이면 스킬 게이지 40으로 시작', need: '서로 다른 직업 6가지', mana: 40, jobs: 6 },
 ];
-
+// 광역기(적 전체 공격)는 대상이 5명보다 많으면 한 명당 피해가 줄어든다: × √(5 / 대상 수)
+DATA.AOE_BASE = 5;
 // 상점 등급 확률(%) — [일반, 희귀, 영웅, 전설], 라운드 구간별
 DATA.SHOP_ODDS = [
   { upTo: 3,   odds: [82, 17, 1, 0] },
@@ -1688,9 +1691,9 @@ DATA.ECONOMY = {
 // 모드: 키 = 총 라운드 수. 적 능력치 배율 = base + perRound×(r-1) + curve×(r-1)²
 //   maxStar: 합성할 수 있는 최대 별 · bench: 대기석 칸 수
 DATA.MODES = {
-  20:  { name: '20라운드 모드',  icon: '🌱', tag: '가볍게',    desc: '한 판이 짧고 적이 약해요. 처음이라면 여기부터!', base: 0.80, perRound: 0.115, curve: 0.0012, maxStar: 3, bench: 8 },
-  50:  { name: '50라운드 모드',  icon: '⚔️', tag: '도전',      desc: '★3까지 키워 10개 군단을 뚫고 마왕을 쓰러뜨려요.', base: 0.46, perRound: 0.144, curve: -0.0012, maxStar: 3, bench: 8 },
-  100: { name: '100라운드 모드', icon: '👑', tag: '기록 경쟁', desc: '대기석 12칸, ★4까지! 50라운드 뒤 심연의 군단까지, 어디까지 버티는지 겨뤄요.', base: 0.475, perRound: 0.132, curve: 0.0002, maxStar: 4, bench: 12 },
+  20:  { name: '20라운드 모드',  icon: '🌱', tag: '가볍게',    desc: '한 판이 짧고 적이 약해요. 처음이라면 여기부터!', base: 0.675, perRound: 0.0975, curve: 0.0012, maxStar: 3, bench: 8 },
+  50:  { name: '50라운드 모드',  icon: '⚔️', tag: '도전',      desc: '★3까지 키워 10개 군단을 뚫고 마왕을 쓰러뜨려요.', base: 0.40, perRound: 0.122, curve: -0.001, maxStar: 3, bench: 8 },
+  100: { name: '100라운드 모드', icon: '👑', tag: '기록 경쟁', desc: '대기석 12칸, ★4까지! 50라운드 뒤 심연의 군단까지, 어디까지 버티는지 겨뤄요.', base: 0.40, perRound: 0.119, curve: 0.0002, maxStar: 4, bench: 12 },
 };
 DATA.ENEMY_SCALE = {
   bossMult: 0.6,
@@ -2003,13 +2006,14 @@ const Battle = (() => {
     });
     return count;
   }
-  const synergyLevel = n => (n >= 4 ? 2 : n >= 2 ? 1 : 0);      // 속성: 2명 / 4명
-  const jobLevel = n => (n >= 3 ? 2 : n >= 2 ? 1 : 0);          // 직업: 2명 / 3명
+  const lvOf = (need, n) => (n >= need[1] ? 2 : n >= need[0] ? 1 : 0);
+  const synergyLevel = n => lvOf(DATA.SYN_NEED.fac, n);   // 속성: 3명 / 5명
+  const jobLevel = n => lvOf(DATA.SYN_NEED.job, n);       // 직업: 2명 / 4명
   // 발동 중인 특별 시너지 id 목록
   function specials(count) {
     const out = [];
     if (Object.keys(DATA.FACTIONS).every(f => count[f])) out.push('rainbow');
-    if (Object.keys(DATA.JOBS).filter(k => count[k]).length >= 5) out.push('guild');
+    if (Object.keys(DATA.JOBS).filter(k => count[k]).length >= DATA.SPECIALS.find(x => x.id === 'guild').jobs) out.push('guild');
     return out;
   }
   // 팀 전체에 걸리는 효과 (속성 + 특별)
@@ -2094,6 +2098,8 @@ const Battle = (() => {
         events.push({ t, k: 'curse', s: f.uid, d: x.uid, v: power });
       });
     }
+    // 광역기 분산: 대상이 AOE_BASE(5)명보다 많으면 한 명당 피해 × √(5/n)
+    const spread = n => (n > DATA.AOE_BASE ? Math.sqrt(DATA.AOE_BASE / n) : 1);
     const gainMana = (f, n) => { f.mana = Math.min(B.manaMax, f.mana + n * f.manaMul); };
 
     const stats = {};
@@ -2123,7 +2129,7 @@ const Battle = (() => {
         if (fx.slow) dst.slow = t + DATA.SYNERGY.water.slowDur;
       }
       events.push({ t, k: opts.burn ? 'burn' : opts.skill ? 'dmg' : 'atk', s: src.uid, d: dst.uid, v: dmg, c: crit, hp: dst.hp, sh: dst.shield, dm: dst.mana, m: src.mana });
-      if (dst.hp <= 0 && dst.alive && dst.side === 'p' && revives > 0) {   // 빛 4명: 한 번 부활
+      if (dst.hp <= 0 && dst.alive && dst.side === 'p' && revives > 0) {   // 빛 5명: 한 번 부활
         revives--; dst.hp = Math.round(dst.maxHp * fx.revive); dst.stun = 0;
         events.push({ t, k: 'revive', d: dst.uid, hp: dst.hp });
       } else if (dst.hp <= 0 && dst.alive) {
@@ -2176,26 +2182,30 @@ const Battle = (() => {
             damage(f, rng.pick(list), a * sk.power, { skill: true });
           }
           break;
-        case 'aoe':
-          foes(f).forEach(x => {
-            damage(f, x, a * sk.power, { skill: true });
+        case 'aoe': {
+          const list = foes(f), k = spread(list.length);
+          list.forEach(x => {
+            damage(f, x, a * sk.power * k, { skill: true });
             if (sk.stun && x.alive) { x.stun = Math.max(x.stun, sk.stun); events.push({ t, k: 'stun', d: x.uid, dur: sk.stun }); }
           });
           if (sk.healAll) allies(f).forEach(x => heal(f, x, x.maxHp * sk.healAll));
           if (sk.selfShield && f.alive) shield(f, f, f.maxHp * sk.selfShield);
           if (sk.curse) curse(f, foes(f), sk.curse, sk.dur || 4);
           break;
+        }
         case 'curse_all':     // 적 전체 공격력 -power, dur 초
           curse(f, foes(f), sk.power, sk.dur || 4);
           break;
-        case 'mana_burn':     // 적 전체에 공격력 × power 피해 + 스킬 게이지 -burn
-          foes(f).forEach(x => {
-            damage(f, x, a * sk.power, { skill: true });
+        case 'mana_burn': {   // 적 전체에 공격력 × power 피해 + 스킬 게이지 -burn
+          const list = foes(f), k = spread(list.length);
+          list.forEach(x => {
+            damage(f, x, a * sk.power * k, { skill: true });
             if (!x.alive) return;
             x.mana = Math.max(0, x.mana - sk.burn);
             events.push({ t, k: 'manaburn', s: f.uid, d: x.uid, v: sk.burn, dm: x.mana });
           });
           break;
+        }
         case 'execute': {
           const list = foes(f).sort((x, y) => x.hp - y.hp || x.uid - y.uid);
           if (list[0]) damage(f, list[0], a * sk.power, { skill: true });
@@ -2293,6 +2303,13 @@ const Battle = (() => {
     }
     return Math.round(Math.sqrt(hp * dps) * 2);
   }
+  // 예상 승률: 실제 전투와 다른 시드로 n번 돌려 이긴 비율 (화면의 유리·불리 판정용)
+  function predict(team, enemies, n = 8, salt = 0) {
+    if (!team.some(Boolean)) return 0;
+    let w = 0;
+    for (let k = 0; k < n; k++) if (run(team, enemies, (0x9e3779b1 ^ (salt * 2654435761) ^ (k * 40503 + 7)) >>> 0).win) w++;
+    return w / n;
+  }
   function teamPower(team) {
     const counts = synergyCounts(team);
     return powerOfFighters(team.map((u, i) => (u ? makePlayerFighter(u, i, counts, 0) : null)).filter(Boolean), teamEffects(counts));
@@ -2300,7 +2317,7 @@ const Battle = (() => {
   function enemyPower(enemies) {
     return powerOfFighters(enemies.map((e, i) => makeEnemyFighter(e, i)));
   }
-  return { run, posBonus, synergyCounts, synergyLevel, jobLevel, specials, statsOf, enemyStats, teamPower, enemyPower };
+  return { run, predict, posBonus, synergyCounts, synergyLevel, jobLevel, specials, statsOf, enemyStats, teamPower, enemyPower };
 })();
 
 </script>
@@ -3771,7 +3788,7 @@ const Ach = (() => {
   // count: 누적 값 이름과 목표 (진행도 표시용)
   const LIST = [
     { id: 'first_win', lv: 'easy', icon: '⚔️', name: '첫 승리',       desc: '전투에서 처음으로 이기기' },
-    { id: 'five',      lv: 'easy', icon: '✋', name: '다섯이 모이면', desc: '5명을 모두 채워 전투 시작하기' },
+    { id: 'five',      lv: 'easy', icon: '✋', name: '일곱이 모이면', desc: '7명을 모두 채워 전투 시작하기' },
     { id: 'star2',     lv: 'easy', icon: '⭐', name: '첫 합성',       desc: '★2 카드를 데리고 전투 시작하기' },
     { id: 'syn2',      lv: 'easy', icon: '🔥', name: '속성의 힘',     desc: '속성 시너지를 켜고 이기기' },
     { id: 'job2',      lv: 'easy', icon: '🛡️', name: '같은 길을 걷다', desc: '직업 시너지를 켜고 이기기' },
@@ -3786,10 +3803,10 @@ const Ach = (() => {
     { id: 'star3',     lv: 'mid', icon: '🌟', name: '세 개의 별',     desc: '★3 카드를 데리고 전투 시작하기' },
     { id: 'legend',    lv: 'mid', icon: '🦄', name: '전설과 함께',    desc: '전설 카드를 데리고 전투 시작하기' },
     { id: 'boss10',    lv: 'mid', icon: '💀', name: '보스 사냥꾼',    desc: '보스 10번 쓰러뜨리기', count: ['bosses', 10] },
-    { id: 'syn4',      lv: 'mid', icon: '🌊', name: '한마음 한뜻',    desc: '같은 속성 4명 시너지로 이기기' },
-    { id: 'job3',      lv: 'mid', icon: '🏹', name: '전문가 집단',    desc: '같은 직업 3명 시너지로 이기기' },
+    { id: 'syn4',      lv: 'mid', icon: '🌊', name: '한마음 한뜻',    desc: '같은 속성 5명 시너지로 이기기' },
+    { id: 'job3',      lv: 'mid', icon: '🏹', name: '전문가 집단',    desc: '같은 직업 4명 시너지로 이기기' },
     { id: 'rainbow',   lv: 'mid', icon: '🌈', name: '사계의 조화',    desc: '네 속성을 모두 모아 이기기' },
-    { id: 'safe_boss', lv: 'mid', icon: '😇', name: '모두 무사히',    desc: '5명이 한 명도 쓰러지지 않고 보스전 이기기' },
+    { id: 'safe_boss', lv: 'mid', icon: '😇', name: '모두 무사히',    desc: '7명이 한 명도 쓰러지지 않고 보스전 이기기' },
     { id: 'dex30',     lv: 'mid', icon: '📖', name: '카드 수집가',    desc: '카드 30종 모으기', count: ['cards', 30] },
 
     { id: 'clear50',   lv: 'hard', icon: '🏆', name: '긴 여정의 끝',  desc: '50라운드 모드 클리어' },
@@ -3837,7 +3854,7 @@ const Ach = (() => {
   function fight(S) {
     const team = S.team.filter(Boolean), rar = u => DATA.CARD_BY_ID[u.id].rarity, star = n => team.some(u => u.star >= n);
     add('rolls', S.rolls); save();
-    if (team.length === 5) give('five');
+    if (team.length === DATA.ECONOMY.teamSize) give('five');
     if (star(2)) give('star2');
     if (star(3)) give('star3');
     if (star(4)) give('star4');
@@ -3860,7 +3877,7 @@ const Ach = (() => {
       if (job >= 2) give('job3');
       if (Battle.specials(c).includes('rainbow')) give('rainbow');
       const down = new Set(res.events.filter(e => e.k === 'die').map(e => e.d)), mine = res.initial.filter(f => f.side === 'p');
-      if (boss && mine.length === 5 && !mine.some(f => down.has(f.uid))) give('safe_boss');
+      if (boss && mine.length === DATA.ECONOMY.teamSize && !mine.some(f => down.has(f.uid))) give('safe_boss');
       if (round >= 10) give('r10');
       if (round >= 30) give('r30');
       if (S.mode === 100 && round >= 50) give('h50');
@@ -4229,17 +4246,24 @@ const UI = (() => {
     const pill = el('span', `pill tier-pill t-${tier.tier}`, boss ? `보스 등장! ${boss.def.name} ` : `${legion.name} ${enemies.length}명 `);
     pill.appendChild(el('em', 'danger', '★'.repeat(tier.tier)));
     mid.appendChild(pill);
-    mid.appendChild(powerEl(Battle.teamPower(s.team), Battle.enemyPower(enemies)));
+    mid.appendChild(powerEl(Battle.teamPower(s.team), Battle.enemyPower(enemies), oddsOf(s.team, enemies)));
+  }
+  // 예상 승률 (같은 팀·같은 라운드면 다시 계산하지 않음)
+  let oddsKey = '', oddsVal = 0;
+  function oddsOf(team, enemies) {
+    const s = S(), key = `${s.mode}:${s.round}:${s.attempt}:` + team.map(u => (u ? u.id + u.star : '-')).join(',');
+    if (key !== oddsKey) { oddsKey = key; oddsVal = Battle.predict(team, enemies, 8, s.round * 31 + (s.attempt || 0)); }
+    return oddsVal;
   }
 
   // 전투력 비교: 아군 vs 적 (같은 계산식으로 비교)
-  function powerEl(p, e) {
+  function powerEl(p, e, odds) {
     const box = el('span', 'pill power');
-    box.title = '전투력 = 팀 전체 체력과 초당 피해량으로 계산한 비교용 수치예요 (스킬·배치 효과는 빠져 있어요)';
+    box.title = '전투력 = 팀 전체 체력과 초당 피해량으로 계산한 어림값이에요. 유리·팽팽·불리는 지금 배치로 전투를 8번 미리 돌려 본 예상 승률이에요.';
     box.append(el('i', 'pw-p', `아군 ${p.toLocaleString()}`), el('span', 'vs', 'vs'), el('i', 'pw-e', `적 ${e.toLocaleString()}`));
-    const r = e ? p / e : 9;
-    const [cls, txt] = r >= 1.1 ? ['good', '유리'] : r < 0.9 ? ['bad', '불리'] : ['even', '팽팽'];
-    box.appendChild(el('b', 'adv ' + cls, txt));
+    const r = odds ?? (e ? Math.min(1, Math.max(0, (p / e - 0.9) * 2.5)) : 1);
+    const [cls, txt] = r >= 0.65 ? ['good', '유리'] : r < 0.35 ? ['bad', '불리'] : ['even', '팽팽'];
+    box.appendChild(el('b', 'adv ' + cls, odds == null ? txt : `${txt} ${Math.round(r * 100)}%`));
     return box;
   }
 
@@ -4294,8 +4318,8 @@ const UI = (() => {
 
   // 시너지 목록 (속성 4 + 직업 7)
   function synergyList(counts) {
-    const fac = Object.entries(DATA.FACTIONS).map(([k, f]) => ({ k, kind: 'fac', name: f.name, icon: f.name, color: f.color, need: [2, 4], desc: DATA.SYNERGY[k].desc, title: `${f.name} · ${DATA.SYNERGY[k].name}`, lv: Battle.synergyLevel(counts[k] || 0) }));
-    const job = Object.entries(DATA.JOBS).map(([k, j]) => ({ k, kind: 'job', name: j.name, icon: j.icon, color: j.color, need: [2, 3], desc: j.desc, title: j.name, lv: Battle.jobLevel(counts[k] || 0) }));
+    const fac = Object.entries(DATA.FACTIONS).map(([k, f]) => ({ k, kind: 'fac', name: f.name, icon: f.name, color: f.color, need: DATA.SYN_NEED.fac, desc: DATA.SYNERGY[k].desc, title: `${f.name} · ${DATA.SYNERGY[k].name}`, lv: Battle.synergyLevel(counts[k] || 0) }));
+    const job = Object.entries(DATA.JOBS).map(([k, j]) => ({ k, kind: 'job', name: j.name, icon: j.icon, color: j.color, need: DATA.SYN_NEED.job, desc: j.desc, title: j.name, lv: Battle.jobLevel(counts[k] || 0) }));
     return [...fac, ...job].map(x => ({ ...x, n: counts[x.k] || 0 }));
   }
   function renderSynergy(units) {
@@ -4600,7 +4624,7 @@ const UI = (() => {
     if (battle) return;
     if (!Game.teamCount()) { toast('팀에 카드를 1장 이상 배치하세요'); return; }
     sel = null;
-    const power = [Battle.teamPower(S().team), Battle.enemyPower(Game.enemyTeam())];
+    const power = [Battle.teamPower(S().team), Battle.enemyPower(Game.enemyTeam()), oddsOf(S().team, Game.enemyTeam())];
     const res = Game.startBattle();
     if (res) { res.power = power; Ach.fight(S()); }
     if (res) playBattle(res);
@@ -4630,7 +4654,7 @@ const UI = (() => {
     mid.innerHTML = '';
     const timer = el('span', 'pill timer', `${DATA.BATTLE.maxTime.toFixed(1)}초`);
     mid.appendChild(timer);
-    if (res.power) mid.appendChild(powerEl(res.power[0], res.power[1]));
+    if (res.power) mid.appendChild(powerEl(res.power[0], res.power[1], res.power[2]));
     const go = el('div', 'go-banner', '전투 개시!');
     $('field').appendChild(go);
     setTimeout(() => go.remove(), 900);
@@ -5125,7 +5149,7 @@ const UI = (() => {
         setHp(d, d.hp, ev.sh);
         if (!fast) { fxNode('barrier', d.el).innerHTML = BARRIER_SVG; if (!battle.warded) { battle.warded = true; Sound.sfx('shield'); } }
         break;
-      case 'revive':    // 빛 4명: 부활
+      case 'revive':    // 빛 5명: 부활
         setHp(d, ev.hp, 0);
         if (fast) break;
         fxNode('num revive', d.el, '부활!');
@@ -5487,9 +5511,11 @@ const UI = (() => {
       '실수했다면 되돌리기로 구매·판매·이동·새로고침을 취소할 수 있어요 (전투 전까지).',
       '전투 시작을 누르면 자동으로 싸워요. 앞줄 → 가운데줄 → 뒷줄 순서로 공격받아요.',
       '공격할 때마다 스킬 게이지가 차고, 가득 차면 스킬을 써요.',
-      '속성 시너지: 같은 속성 2명·4명이면 팀 전체에 효과! 불=화상, 물=빙결, 숲=재생, 빛=수호.',
-      '직업 시너지: 같은 직업 2명·3명이면 그 직업이 강해져요. 시너지 줄을 누르면 자세한 설명이 나와요.',
-      '특별 시너지: 네 속성을 모두 모으거나, 다섯 명의 직업이 모두 다르면 켜져요.',
+      '속성 시너지: 같은 속성 3명·5명이면 팀 전체에 효과! 불=화상, 물=빙결, 숲=재생, 빛=수호.',
+      '직업 시너지: 같은 직업 2명·4명이면 그 직업이 강해져요. 시너지 줄을 누르면 자세한 설명이 나와요.',
+      '특별 시너지: 네 속성을 모두 모으거나, 서로 다른 직업을 6가지 이상 모으면 켜져요.',
+      '적 전체를 치는 광역기는 맞는 사람이 5명보다 많으면 한 명당 피해가 줄어요 (7명이면 약 85%).',
+      '전투력 옆의 유리·팽팽·불리는 지금 배치로 전투를 미리 여러 번 돌려 본 예상 승률이에요.',
       '5라운드마다 새 군단이 나오고, 군단의 마지막 라운드에는 그 군단의 보스가 나와요. 갈수록 더 무서운 적이 나와요!',
       '50·100라운드 모드는 전용 군단 10개가 나와요. 100라운드 모드는 50라운드 뒤에 더 강해진 \'심연의\' 군단 10개가 한 바퀴 더 나와요. 공격력을 깎는 저주, 스킬 게이지를 빼앗는 기력 흡수를 조심하세요.',
       '지면 생명이 1 줄고 같은 라운드에 다시 도전해요. 생명 3개를 모두 잃으면 끝이에요.',
