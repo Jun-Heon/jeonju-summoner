@@ -1247,6 +1247,9 @@ body.no-motion .ult .sparks, body.no-motion .ult-aura > *, body.no-motion .ult-a
 }
 .sheet-x:hover { background: #e4defa; color: var(--ink); }
 .sheet-x[hidden] { display: none; }
+
+/* 1.2.0 시너지 7명(최고 단계) 칩: 금빛 테두리 */
+.chip.on.max { background: linear-gradient(#fffbe8, #fff1c2); box-shadow: inset 0 0 0 2px #e0a800, 0 0 10px rgba(255, 196, 0, .65); color: #8a5a00; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -1607,27 +1610,29 @@ DATA.BOSSES = [
   { id: 'demon_lord',  round: 20, name: '마왕',      role: 'dps',  hp: 760, atk: 27, spd: 0.9,  skill: { name: '종말의 불꽃', type: 'aoe', power: 1.5 } },
 ];
 
-// 시너지 필요 인원 (7칸 기준): 속성 3명 / 5명, 직업 2명 / 4명
-DATA.SYN_NEED = { fac: [3, 5], job: [2, 4] };
-// 속성 시너지: 같은 속성 3명 / 5명. 팀 전체가 효과를 받는다
+// 시너지 필요 인원 (7칸 기준): 속성 3명 / 5명 / 7명, 직업 2명 / 4명 / 7명
+DATA.SYN_NEED = { fac: [3, 5, 7], job: [2, 4, 7] };
+// 속성 7명(전원 같은 속성)이면 아군 전체 공격력·체력도 오른다
+DATA.SYN_FULL = { all: 0.15 };
+// 속성 시너지: 같은 속성 3명 / 5명 / 7명. 팀 전체가 효과를 받는다
 //   burn 화상(초당 공격력 비율, burnDur 초) · slow 적 공격 속도 감소(slowDur 초) · regen 초당 회복(최대 체력 비율)
 //   ward 시작 보호막(최대 체력 비율) · revive 처음 쓰러진 아군이 이 체력으로 한 번 부활
 DATA.SYNERGY = {
-  fire:   { name: '화상', burnDur: 3, desc: ['공격이 적을 불태워 3초 동안 초당 공격력의 30% 피해', '화상 피해가 초당 공격력의 70%로 증가'], burn: [0.3, 0.7] },
-  water:  { name: '빙결', slowDur: 2, desc: ['공격이 적을 얼려 2초 동안 공격 속도 -20%', '공격 속도 -40%로 강화'],                 slow: [0.2, 0.4] },
-  forest: { name: '재생', desc: ['아군 전체가 매초 최대 체력 2.5% 회복', '회복량이 매초 6%로 증가'],                          regen: [0.025, 0.06] },
-  light:  { name: '수호', desc: ['전투 시작 때 최대 체력 20% 보호막', '보호막 32% + 처음 쓰러진 아군이 체력 45%로 부활'],          ward: [0.2, 0.32], revive: [0, 0.45] },
+  fire:   { name: '화상', burnDur: 3, desc: ['공격이 적을 불태워 3초 동안 초당 공격력의 30% 피해', '화상 피해가 초당 공격력의 70%로 증가', '화상 피해 초당 공격력의 110% + 아군 전체 공격력·체력 +15%'], burn: [0.3, 0.7, 1.1] },
+  water:  { name: '빙결', slowDur: 2, desc: ['공격이 적을 얼려 2초 동안 공격 속도 -20%', '공격 속도 -40%로 강화', '공격 속도 -55% + 아군 전체 공격력·체력 +15%'], slow: [0.2, 0.4, 0.55] },
+  forest: { name: '재생', desc: ['아군 전체가 매초 최대 체력 2.5% 회복', '회복량이 매초 6%로 증가', '매초 9% 회복 + 아군 전체 공격력·체력 +15%'], regen: [0.025, 0.06, 0.09] },
+  light:  { name: '수호', desc: ['전투 시작 때 최대 체력 20% 보호막', '보호막 32% + 처음 쓰러진 아군이 체력 45%로 부활', '보호막 45% + 첫 부활 체력 60% + 아군 전체 공격력·체력 +15%'], ward: [0.2, 0.32, 0.45], revive: [0, 0.45, 0.6] },
 };
-// 직업 시너지: 같은 직업 2명 / 4명. 그 직업 캐릭터만 효과를 받는다
+// 직업 시너지: 같은 직업 2명 / 4명 / 7명. 그 직업 캐릭터만 효과를 받는다
 //   guard 받는 피해 감소 · atk 공격력 · crit 치명타 확률 · skill 스킬 피해 · back+dmg 뒷줄부터 공격, 피해 증가 · aid 회복·보호막·강화 효과 · spd 공격 속도
 DATA.JOBS = {
-  knight:   { name: '기사',   icon: '🛡️', color: '#6f86b8', desc: ['기사가 받는 피해 -15%', '기사가 받는 피해 -35%'],                       guard: [0.15, 0.35] },
-  warrior:  { name: '전사',   icon: '⚔️', color: '#c9623f', desc: ['전사 공격력 +20%', '전사 공격력 +50%'],                                 atk: [0.2, 0.5] },
-  archer:   { name: '궁수',   icon: '🏹', color: '#5b9b3a', desc: ['궁수 치명타 확률 +18%p', '궁수 치명타 확률 +45%p'],                     crit: [0.18, 0.45] },
-  mage:     { name: '마법사', icon: '🔮', color: '#8a5ad6', desc: ['마법사 스킬 피해 +45%', '마법사 스킬 피해 +120%'],                       skill: [0.45, 1.2] },
-  assassin: { name: '암살자', icon: '🗡️', color: '#4a4560', desc: ['암살자가 적 뒷줄부터 공격, 피해 +15%', '피해 +40%로 증가'],             back: [1, 1], dmg: [0.15, 0.4] },
-  priest:   { name: '사제',   icon: '✨', color: '#d79a1e', desc: ['사제의 회복·보호막·강화 효과 +45%', '사제의 회복·보호막·강화 효과 +120%'], aid: [0.45, 1.2] },
-  beast:    { name: '환수',   icon: '🐾', color: '#2f9c93', desc: ['환수 공격 속도 +15%', '환수 공격 속도 +40%'],                            spd: [0.15, 0.4] },
+  knight:   { name: '기사',   icon: '🛡️', color: '#6f86b8', desc: ['기사가 받는 피해 -15%', '기사가 받는 피해 -35%', '기사가 받는 피해 -50%'], guard: [0.15, 0.35, 0.5] },
+  warrior:  { name: '전사',   icon: '⚔️', color: '#c9623f', desc: ['전사 공격력 +20%', '전사 공격력 +50%', '전사 공격력 +90%'], atk: [0.2, 0.5, 0.9] },
+  archer:   { name: '궁수',   icon: '🏹', color: '#5b9b3a', desc: ['궁수 치명타 확률 +18%p', '궁수 치명타 확률 +45%p', '궁수 치명타 확률 +70%p'], crit: [0.18, 0.45, 0.7] },
+  mage:     { name: '마법사', icon: '🔮', color: '#8a5ad6', desc: ['마법사 스킬 피해 +45%', '마법사 스킬 피해 +120%', '마법사 스킬 피해 +200%'], skill: [0.45, 1.2, 2.0] },
+  assassin: { name: '암살자', icon: '🗡️', color: '#4a4560', desc: ['암살자가 적 뒷줄부터 공격, 피해 +15%', '피해 +40%로 증가', '피해 +70%로 증가'], back: [1, 1, 1], dmg: [0.15, 0.4, 0.7] },
+  priest:   { name: '사제',   icon: '✨', color: '#d79a1e', desc: ['사제의 회복·보호막·강화 효과 +45%', '사제의 회복·보호막·강화 효과 +120%', '사제의 회복·보호막·강화 효과 +200%'], aid: [0.45, 1.2, 2.0] },
+  beast:    { name: '환수',   icon: '🐾', color: '#2f9c93', desc: ['환수 공격 속도 +15%', '환수 공격 속도 +40%', '환수 공격 속도 +70%'], spd: [0.15, 0.4, 0.7] },
 };
 // 특별 시너지: 조건을 만족하면 팀 전체에 적용
 DATA.SPECIALS = [
@@ -1691,9 +1696,9 @@ DATA.ECONOMY = {
 // 모드: 키 = 총 라운드 수. 적 능력치 배율 = base + perRound×(r-1) + curve×(r-1)²
 //   maxStar: 합성할 수 있는 최대 별 · bench: 대기석 칸 수
 DATA.MODES = {
-  20:  { name: '20라운드 모드',  icon: '🌱', tag: '가볍게',    desc: '한 판이 짧고 적이 약해요. 처음이라면 여기부터!', base: 0.675, perRound: 0.0975, curve: 0.0012, maxStar: 3, bench: 8 },
-  50:  { name: '50라운드 모드',  icon: '⚔️', tag: '도전',      desc: '★3까지 키워 10개 군단을 뚫고 마왕을 쓰러뜨려요.', base: 0.40, perRound: 0.122, curve: -0.001, maxStar: 3, bench: 8 },
-  100: { name: '100라운드 모드', icon: '👑', tag: '기록 경쟁', desc: '대기석 12칸, ★4까지! 50라운드 뒤 심연의 군단까지, 어디까지 버티는지 겨뤄요.', base: 0.40, perRound: 0.119, curve: 0.0002, maxStar: 4, bench: 12 },
+  20:  { name: '20라운드 모드',  icon: '🌱', tag: '가볍게',    desc: '한 판이 짧고 적이 약해요. 처음이라면 여기부터!', base: 0.675, perRound: 0.0975, curve: 0.0012, maxStar: 3, bench: 12 },
+  50:  { name: '50라운드 모드',  icon: '⚔️', tag: '도전',      desc: '★3까지 키워 10개 군단을 뚫고 마왕을 쓰러뜨려요.', base: 0.40, perRound: 0.122, curve: -0.001, maxStar: 3, bench: 12 },
+  100: { name: '100라운드 모드', icon: '👑', tag: '기록 경쟁', desc: '대기석 16칸, ★4까지! 50라운드 뒤 심연의 군단까지, 어디까지 버티는지 겨뤄요.', base: 0.40, perRound: 0.119, curve: 0.0002, maxStar: 4, bench: 16 },
 };
 DATA.ENEMY_SCALE = {
   bossMult: 0.6,
@@ -2006,9 +2011,9 @@ const Battle = (() => {
     });
     return count;
   }
-  const lvOf = (need, n) => (n >= need[1] ? 2 : n >= need[0] ? 1 : 0);
-  const synergyLevel = n => lvOf(DATA.SYN_NEED.fac, n);   // 속성: 3명 / 5명
-  const jobLevel = n => lvOf(DATA.SYN_NEED.job, n);       // 직업: 2명 / 4명
+  const lvOf = (need, n) => need.filter(v => n >= v).length;
+  const synergyLevel = n => lvOf(DATA.SYN_NEED.fac, n);   // 속성: 3명 / 5명 / 7명
+  const jobLevel = n => lvOf(DATA.SYN_NEED.job, n);       // 직업: 2명 / 4명 / 7명
   // 발동 중인 특별 시너지 id 목록
   function specials(count) {
     const out = [];
@@ -2022,6 +2027,7 @@ const Battle = (() => {
     Object.entries(DATA.SYNERGY).forEach(([f, s]) => {
       const lv = synergyLevel(count[f] || 0);
       if (lv) ['burn', 'slow', 'regen', 'ward', 'revive'].forEach(k => { if (s[k]) e[k] = s[k][lv - 1]; });
+      if (lv >= 3) e.all += DATA.SYN_FULL.all;   // 7명 전원 같은 속성
     });
     specials(count).forEach(id => { const s = DATA.SPECIALS.find(x => x.id === id); e.all += s.all || 0; e.mana += s.mana || 0; });
     return e;
@@ -4337,8 +4343,9 @@ const UI = (() => {
     list.forEach(x => {
       const c = el('div', `chip ${x.kind}` + (x.lv ? ' on' : ''));
       c.style.setProperty('--sc', x.color);
-      c.append(el('i', '', x.icon), document.createTextNode(`${x.kind === 'job' ? x.name + ' ' : ''}${x.n}/${x.n >= x.need[0] ? x.need[1] : x.need[0]}`));
-      c.title = `${x.title}: ${x.need[0]}명 ${x.desc[0]} / ${x.need[1]}명 ${x.desc[1]}`;
+      c.append(el('i', '', x.icon), document.createTextNode(`${x.kind === 'job' ? x.name + ' ' : ''}${x.n}/${x.need.find(v => v > x.n) ?? x.need[x.need.length - 1]}`));
+      if (x.lv >= x.need.length) c.classList.add('max');
+      c.title = `${x.title}: ` + x.need.map((v, i) => `${v}명 ${x.desc[i]}`).join(' / ');
       box.appendChild(c);
     });
     if (!list.length) box.appendChild(el('div', 'chip hint', '같은 속성·직업을 모으면 시너지가 켜져요'));
@@ -5504,15 +5511,15 @@ const UI = (() => {
   function howNodes() {
     const ul = el('ul');
     [
-      '상점에서 골드로 카드를 사서 팀(7칸)에 놓아요. 앞줄 2칸, 가운데줄 2칸, 뒷줄 3칸이에요. 대기석은 8칸 (100라운드 모드는 12칸)이에요.',
+      '상점에서 골드로 카드를 사서 팀(7칸)에 놓아요. 앞줄 2칸, 가운데줄 2칸, 뒷줄 3칸이에요. 대기석은 12칸 (100라운드 모드는 16칸)이에요.',
       '자리 보너스: 직업마다 잘 맞는 줄이 있어요. 앞줄은 기사·전사, 가운데줄은 암살자·환수, 뒷줄은 궁수·마법사·사제가 서면 보너스를 받아요. 빈칸에 그 줄의 직업 아이콘이 보여요.',
       '카드 이름 아래 ♥는 체력, ⚔는 공격력, ⚡는 공격 속도예요.',
       '같은 카드 3장을 모으면 자동으로 합쳐져 ★이 올라가요. 20·50라운드 모드는 ★3까지예요. 100라운드 모드는 ★3 2장을 모으면 훨씬 강한 ★4가 돼요.',
       '실수했다면 되돌리기로 구매·판매·이동·새로고침을 취소할 수 있어요 (전투 전까지).',
       '전투 시작을 누르면 자동으로 싸워요. 앞줄 → 가운데줄 → 뒷줄 순서로 공격받아요.',
       '공격할 때마다 스킬 게이지가 차고, 가득 차면 스킬을 써요.',
-      '속성 시너지: 같은 속성 3명·5명이면 팀 전체에 효과! 불=화상, 물=빙결, 숲=재생, 빛=수호.',
-      '직업 시너지: 같은 직업 2명·4명이면 그 직업이 강해져요. 시너지 줄을 누르면 자세한 설명이 나와요.',
+      '속성 시너지: 같은 속성 3명·5명이면 팀 전체에 효과! 불=화상, 물=빙결, 숲=재생, 빛=수호. 7명 전원이 같은 속성이면 가장 강한 효과에 아군 전체 공격력·체력 +15%까지!',
+      '직업 시너지: 같은 직업 2명·4명·7명이면 그 직업이 강해져요. 시너지 줄을 누르면 자세한 설명이 나와요.',
       '특별 시너지: 네 속성을 모두 모으거나, 서로 다른 직업을 6가지 이상 모으면 켜져요.',
       '적 전체를 치는 광역기는 맞는 사람이 5명보다 많으면 한 명당 피해가 줄어요 (7명이면 약 85%).',
       '전투력 옆의 유리·팽팽·불리는 지금 배치로 전투를 미리 여러 번 돌려 본 예상 승률이에요.',
@@ -5611,13 +5618,15 @@ const UI = (() => {
   }
   // 도감 카드 설명용 짧은 시너지 문구 (DATA 수치에서 만든다)
   const pc = v => Math.round(v * 100);
+  // 7명 단계에는 '전체 +15%'를 덧붙인다
+  const full = list => list.map((v, i) => (i >= 2 ? `${v} · 전체 +${pc(DATA.SYN_FULL.all)}%` : v));
   function shortSyn(f) {
     const s = DATA.SYNERGY[f];
     switch (f) {
-      case 'fire': return s.burn.map(v => `화상 ${s.burnDur}초 · 초당 공격력 ${pc(v)}%`);
-      case 'water': return s.slow.map(v => `빙결 ${s.slowDur}초 · 적 공속 -${pc(v)}%`);
-      case 'forest': return s.regen.map(v => `매초 체력 ${pc(v)}% 회복`);
-      case 'light': return s.ward.map((v, i) => `보호막 ${pc(v)}%` + (s.revive[i] ? ` · 첫 부활 ${pc(s.revive[i])}%` : ''));
+      case 'fire': return full(s.burn.map(v => `화상 ${s.burnDur}초 · 초당 공격력 ${pc(v)}%`));
+      case 'water': return full(s.slow.map(v => `빙결 ${s.slowDur}초 · 적 공속 -${pc(v)}%`));
+      case 'forest': return full(s.regen.map(v => `매초 체력 ${pc(v)}% 회복`));
+      case 'light': return full(s.ward.map((v, i) => `보호막 ${pc(v)}%` + (s.revive[i] ? ` · 첫 부활 ${pc(s.revive[i])}%` : '')));
       default: return s.desc;
     }
   }
@@ -5658,8 +5667,8 @@ const UI = (() => {
       const row = (k, v) => { const d = el('div'); d.append(el('span', 'k', k), el('span', '', v)); extra.appendChild(d); };
       row('★4 보너스', `공속 +${Math.round(s4.spd * 100)}% · 스킬 +${Math.round(s4.skill * 100)}%`);
       const F = DATA.FACTIONS[def.faction].name, J = DATA.JOBS[def.job];
-      shortSyn(def.faction).forEach((v, i) => row(`${F} ${i ? 4 : 2}명`, v));
-      shortJob(def.job).forEach((v, i) => row(`${J.icon}${J.name} ${i + 2}명`, v));
+      shortSyn(def.faction).forEach((v, i) => row(`${F} ${DATA.SYN_NEED.fac[i]}명`, v));
+      shortJob(def.job).forEach((v, i) => row(`${J.icon}${J.name} ${DATA.SYN_NEED.job[i]}명`, v));
       const PB = DATA.POS_BONUS[def.job];
       if (PB) row(`자리 보너스`, `${DATA.ROW_NAMES[PB.row]} · ${PB.text}`);
       lines.appendChild(extra);
