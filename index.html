@@ -1250,6 +1250,12 @@ body.no-motion .ult .sparks, body.no-motion .ult-aura > *, body.no-motion .ult-a
 
 /* 1.2.0 시너지 7명(최고 단계) 칩: 금빛 테두리 */
 .chip.on.max { background: linear-gradient(#fffbe8, #fff1c2); box-shadow: inset 0 0 0 2px #e0a800, 0 0 10px rgba(255, 196, 0, .65); color: #8a5a00; font-weight: 800; }
+
+/* 1.3.0 대기석 20칸(100라운드): 한 줄 5칸 */
+.bench.b20 { grid-template-columns: repeat(5, minmax(0, 1fr)); --u: 50px; }
+@media (min-width: 600px) { .bench.b20 { --u: 58px; } }
+/* 리더보드 '모든 기록 / 1인 1기록' */
+.tabs.lb-kind { margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -1649,7 +1655,7 @@ DATA.SHOP_ODDS = [
   { upTo: 15,  odds: [44, 37, 16, 3] },
   { upTo: 20,  odds: [36, 38, 21, 5] },
   { upTo: 35,  odds: [32, 39, 24, 5] },
-  { upTo: 100, odds: [28, 38, 27, 7] },
+  { upTo: 100, odds: [27, 38, 27, 8] },
 ];
 DATA.PITY_PER_LOSS = 6;     // 연패 1번마다 일반 확률에서 옮겨 주는 %p (최대 3연패까지)
 DATA.PITY_SPLIT = [0.62, 0.32, 0.06];   // 옮긴 확률을 희귀 / 영웅 / 전설에 나누는 비율
@@ -1698,7 +1704,7 @@ DATA.ECONOMY = {
 DATA.MODES = {
   20:  { name: '20라운드 모드',  icon: '🌱', tag: '가볍게',    desc: '한 판이 짧고 적이 약해요. 처음이라면 여기부터!', base: 0.675, perRound: 0.0975, curve: 0.0012, maxStar: 3, bench: 12 },
   50:  { name: '50라운드 모드',  icon: '⚔️', tag: '도전',      desc: '★3까지 키워 10개 군단을 뚫고 마왕을 쓰러뜨려요.', base: 0.40, perRound: 0.122, curve: -0.001, maxStar: 3, bench: 12 },
-  100: { name: '100라운드 모드', icon: '👑', tag: '기록 경쟁', desc: '대기석 16칸, ★4까지! 50라운드 뒤 심연의 군단까지, 어디까지 버티는지 겨뤄요.', base: 0.40, perRound: 0.119, curve: 0.0002, maxStar: 4, bench: 16 },
+  100: { name: '100라운드 모드', icon: '👑', tag: '기록 경쟁', desc: '대기석 20칸, ★4까지! 50라운드 뒤 심연의 군단까지, 어디까지 버티는지 겨뤄요.', base: 0.38, perRound: 0.115, curve: 0.0002, maxStar: 4, bench: 20 },
 };
 DATA.ENEMY_SCALE = {
   bossMult: 0.6,
@@ -3759,15 +3765,23 @@ const Leaderboard = (() => {
     return new Date(start).toISOString();
   }
   const cache = {};
-  async function top(mode = 20, range = 'all') {
+  // every: true면 모든 기록(한 사람이 여러 번 올라갈 수 있음), false면 사람(기기)마다 최고 기록 하나
+  async function top(mode = 20, range = 'all', every = true) {
     if (!enabled) throw new Error('off');
-    const key = mode + range;
-    let why = 'net';
+    const key = mode + range + (every ? 'a' : 'b');
+    let why = 'net', fallback = false;
     try {
-      const res = await api('jeonju_top', { p_mode: mode, p_since: since(range), p_client: clientId() });
+      const args = { p_mode: mode, p_since: since(range), p_client: clientId() };
+      let res = await api(every ? 'jeonju_top_all' : 'jeonju_top', args);
+      if (!res.ok && every) {   // 서버에 jeonju_top_all이 아직 없으면 최고 기록 순위로
+        why = await fail(res);
+        if (why !== 'setup') throw new Error(why);
+        fallback = true;
+        res = await api('jeonju_top', args);
+      }
       if (!res.ok) { why = await fail(res); throw new Error(why); }
       cache[key] = (await res.json()).map(r => ({ ...r, team: parseTeam(r.team) }));
-      return { rows: cache[key], cached: false };
+      return { rows: cache[key], cached: false, fallback };
     } catch (e) {
       if (cache[key]) return { rows: cache[key], cached: true };
       throw new Error(why);
@@ -4277,6 +4291,7 @@ const UI = (() => {
     const box = $('bench');
     box.innerHTML = '';
     box.classList.toggle('b12', S().bench.length > 8);
+    box.classList.toggle('b20', S().bench.length > 16);
     S().bench.forEach((u, i) => box.appendChild(slotEl({ a: 'bench', i }, u)));
   }
 
@@ -5399,6 +5414,7 @@ const UI = (() => {
 
   // ── 리더보드 ────────────────────────────────────
   const DEVICE_ICON = { phone: '📱', tablet: '📲', pc: '💻' };
+  let lbEvery = true;   // true: 모든 기록, false: 사람(기기)마다 최고 기록 하나
   function openLeaderboard(range = 'all', mode = (S() && S().mode) || 20) {
     const mtabs = el('div', 'tabs modes-tab');
     MODES.forEach(m => {
@@ -5414,13 +5430,21 @@ const UI = (() => {
       b.addEventListener('click', () => openLeaderboard(k, mode));
       tabs.appendChild(b);
     });
+    const kinds = el('div', 'tabs sub lb-kind');
+    [[true, '모든 기록'], [false, '1인 1기록']].forEach(([k, n]) => {
+      const b = el('button', 'tab' + (k === lbEvery ? ' on' : ''), n);
+      b.type = 'button';
+      b.addEventListener('click', () => { lbEvery = k; openLeaderboard(range, mode); });
+      kinds.appendChild(b);
+    });
     const list = el('div', 'lb-list', '불러오는 중…');
-    openSheet('리더보드', [mtabs, tabs, list], [['닫기', 'btn big gold', closeSheet]], '', closeSheet);
+    openSheet('리더보드', [mtabs, tabs, kinds, list], [['닫기', 'btn big gold', closeSheet]], '', closeSheet);
     if (!Leaderboard.enabled) { list.textContent = '온라인 리더보드가 꺼져 있어요. js/config.js 를 확인해 주세요.'; return; }
-    Leaderboard.top(mode, range).then(({ rows, cached }) => {
+    Leaderboard.top(mode, range, lbEvery).then(({ rows, cached, fallback }) => {
       if (!list.isConnected) return;
       list.innerHTML = '';
       if (cached) list.appendChild(el('p', 'warn', '인터넷 연결이 불안정해 이전에 불러온 순위를 보여 줘요.'));
+      if (fallback) list.appendChild(el('p', 'warn', '모든 기록 보기는 서버 준비 중이에요. 지금은 1인 1기록으로 보여 줘요.'));
       if (!rows.length) { list.appendChild(el('p', '', '아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!')); return; }
       rows.forEach((r, i) => {
         const row = el('div', 'lb-row' + (i < 3 ? ` top${i + 1}` : '') + (r.me ? ' me' : ''));
@@ -5511,7 +5535,7 @@ const UI = (() => {
   function howNodes() {
     const ul = el('ul');
     [
-      '상점에서 골드로 카드를 사서 팀(7칸)에 놓아요. 앞줄 2칸, 가운데줄 2칸, 뒷줄 3칸이에요. 대기석은 12칸 (100라운드 모드는 16칸)이에요.',
+      '상점에서 골드로 카드를 사서 팀(7칸)에 놓아요. 앞줄 2칸, 가운데줄 2칸, 뒷줄 3칸이에요. 대기석은 12칸 (100라운드 모드는 20칸)이에요.',
       '자리 보너스: 직업마다 잘 맞는 줄이 있어요. 앞줄은 기사·전사, 가운데줄은 암살자·환수, 뒷줄은 궁수·마법사·사제가 서면 보너스를 받아요. 빈칸에 그 줄의 직업 아이콘이 보여요.',
       '카드 이름 아래 ♥는 체력, ⚔는 공격력, ⚡는 공격 속도예요.',
       '같은 카드 3장을 모으면 자동으로 합쳐져 ★이 올라가요. 20·50라운드 모드는 ★3까지예요. 100라운드 모드는 ★3 2장을 모으면 훨씬 강한 ★4가 돼요.',
